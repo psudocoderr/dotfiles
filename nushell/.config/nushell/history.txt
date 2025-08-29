@@ -1,0 +1,33 @@
+exit
+ls
+cd Downloads
+ls
+exit
+$nu.config-path
+exit
+sudo yay -Rns protonvpn
+clear
+exit
+ls
+echo png
+fzf
+exit
+ex
+exit
+ls
+exit
+ls
+lsd
+ls-l
+ls -l
+exit
+kate /home/lyniks0611/.config/nushell/env.nu
+kate /home/lyniks0611/.config/nushell/config.nu
+clear
+exit
+kate /home/lyniks0611/.config/nushell/config.nu
+exit
+kate /home/lyniks0611/.config/nushell/config.nu
+exit
+bash
+exit

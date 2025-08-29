@@ -1,0 +1,10 @@
+[ButtonSizing]
+ButtonCustomCornerRadius=1
+
+[Global]
+LookAndFeelSet=org.kde.breezedark.desktop
+
+[Windeco]
+ButtonIconStyle=StyleOxygen
+ButtonShape=ShapeSmallCircle
+IconSize=IconMedium

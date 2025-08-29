@@ -1,0 +1,9 @@
+[user]
+	name = Nikhil
+	email = nikhilneils2@gmail.com
+[init]
+	defaultBranch = main
+[pull]
+	rebase = false
+[core]
+	editor = nvim
