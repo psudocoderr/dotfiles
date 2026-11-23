@@ -1,4 +1,4 @@
-# Regenerates the package lists whenever packages are installed or removed.
+# Regenerates and auto-commits the package lists whenever packages are installed or removed.
 # Install: sudo install -Dm644 ~/dotfiles/packages/pkglist.hook /etc/pacman.d/hooks/pkglist.hook
 [Trigger]
 Operation = Install
@@ -9,4 +9,4 @@ Target = *
 [Action]
 Description = Updating dotfiles package lists...
 When = PostTransaction
-Exec = /bin/sh -c 'cd /home/lyniks0611/dotfiles/packages && pacman -Qqen > pkglist.txt && pacman -Qqem > pkglist-aur.txt'
+Exec = /bin/sh -c 'cd /home/lyniks0611/dotfiles/packages && pacman -Qqen > pkglist.txt && pacman -Qqem > pkglist-aur.txt; runuser -u lyniks0611 -- /home/lyniks0611/dotfiles/packages/commit-pkglist.sh'
