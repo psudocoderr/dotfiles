@@ -95,6 +95,8 @@ hyprland
 hyprlock
 hyprpaper
 hyprpicker
+hyprpolkitagent
+hyprshutdown
 hyprsunset
 icedtea-web
 imagemagick
@@ -252,6 +254,7 @@ ttf-jetbrains-mono-nerd
 ttf-liberation
 ttf-ubuntu-font-family
 tumbler
+udiskie
 ufw
 unrar
 unzip
