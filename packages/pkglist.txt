@@ -84,6 +84,7 @@ gst-libav
 gst-plugins-good
 gtk-vnc
 gum
+gvfs-mtp
 hdparm
 htop
 httrack
