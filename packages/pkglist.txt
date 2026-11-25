@@ -201,6 +201,7 @@ qbittorrent
 qemu-base
 qt6-wayland
 qt6ct
+quickshell
 rclone
 reflector
 resvg
