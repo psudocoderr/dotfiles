@@ -14,6 +14,7 @@ asciiquarium
 aspell-en
 atuin
 audacity
+awww
 base
 base-devel
 bash-completion
