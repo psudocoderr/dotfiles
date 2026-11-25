@@ -93,6 +93,7 @@ hyprland
 hyprlock
 hyprpaper
 hyprpicker
+hyprsunset
 icedtea-web
 imagemagick
 inotify-tools
