@@ -215,6 +215,7 @@ rkhunter
 rofi
 rsync
 rust
+rustdesk
 sddm
 showmethekey
 slurp

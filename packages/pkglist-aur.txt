@@ -39,7 +39,6 @@ rclone-browser
 rclone-browser-debug
 remmina-git
 rig
-rustdesk
 sioyek-appimage
 spicetify-cli
 spicetify-themes-git
