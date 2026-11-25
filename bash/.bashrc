@@ -14,25 +14,34 @@ alias grep='grep --color=auto'      # Enable colored output for grep
 alias ll='ls -l'                    # More detailed list with ls
 alias ls='lsd --color=auto'         # Replace ls with lsd (ls with better formatting)
 alias cat='bat'                     # Use bat instead of cat for better output
-alias cl='clear'                    # Clear terminal screen
+alias clrscr='clear'                # Clear terminal screen
+alias cl='clear'
 alias ex='exit'                     # Exit the terminal
 alias yeet='sudo pacman -Rns'       # Remove packages and unused dependencies
 alias remorph='sudo pacman -Rns $(sudo pacman -Qdtq)' # Remove orphaned packages
-alias update-all='echo "updating pacman:"; sudo pacman -Syuu; echo "yay:"; yay -Syuu' # Update system and yay packages
+# alias update-all='echo "updating pacman:"; sudo pacman -Syuu; echo "yay:"; yay -Syuu' # Update system and yay packages
+alias dirtypart='ntfsfix -d -n /dev/sda2'
+alias update-arch='~/scripts/update-all.sh'
+alias update-aur='yay -Sua'
 alias inst='sudo pacman -S'         # Install packages with pacman
 alias insty='yay -S'                # Install packages with yay
 alias bashsrc='source ~/.bashrc'    # source all bash files
 alias yaycache='yay -Sc'            # Remove yay cached files
 alias sysinfo='echo "System Info"; uname -a; df -h; free -h; uptime'
+alias update-grub='grub-mkconfig -o /boot/grub/grub.cfg'
 alias tldr='tldr --color=always'
 alias fzf='fzf --preview "cat {}"'
 alias suno='sudo nano'
 alias suvim='sudo nvim'
 alias ipynb='jupyter-notebook'
 alias chrome='chromium'
-alias fox='firefox'
-alias libreoffice='open'
+alias refresh='sudo systemctl daemon-reload'
+alias open='onlyoffice-desktopeditors'
 alias ztx='GDK_BACKEND=x11 zathura'
+zt() { zathura "$@" >/dev/null 2>&1 & disown; }
+alias xfreerdp='xfreerdp3'
+alias tty-view='cd /home/lyniks0611/Applications/TelemetryViewer && ./Telemetry\ Viewer\ v0.9\ \(Linux\ x64\).run'
+alias tmog='tmog-task-manager'
 
 # Git Aliases
 alias gs='git status'                 # Git status
@@ -49,7 +58,7 @@ alias gco='git checkout'               # Git checkout
 alias glog='git log --oneline --graph' # Git log with graph and one line per commit
 alias gpoh='git push origin HEAD'      # Git push to origin HEAD
 
-git config --global core.editor nvim
+git config --global core.editor kate #nvim
 
 # History function from Chris Titus
 # This function shows a colored and searchable history
@@ -84,6 +93,24 @@ colors256() {
         printf "|%s%3d%s" "$(tput setaf "$c")" "$c" "$(tput sgr0)"
     done
     printf "|\n"
+}
+
+peek() {
+    if [ -d "$1" ]; then
+        pushd "$1" > /dev/null || return
+        ls -la --color=auto
+        popd > /dev/null || return
+    else
+        echo "peek: '$1' is not a directory"
+    fi
+}
+
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
 }
 
 # Custom prompt to keep it light and visually clean
@@ -189,8 +216,19 @@ export HISTCONTROL=ignoredups:ignorespace  # Avoid duplicates and space-prefixed
 shopt -s histappend    # Append to the history file, not overwrite
 shopt -s cmdhist      # Save multi-line commands as single entries
 
+# API keys live outside the repo
+[ -f ~/.bashrc.secrets ] && . ~/.bashrc.secrets
+
+
 export PATH=/path/to/pokeshell:$PATH
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="$HOME/.local/bin/adafruit-nrfutil:$PATH"
+export ESPTOOL_CFGFILE=$HOME/esptool.cfg
+
+export PATH="/home/lyniks0611/.pixi/bin:$PATH"
+
+# Zephyr: enter workspace + venv
+alias zep='cd ~/zephyrproject && source .venv/bin/activate'
