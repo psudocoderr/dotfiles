@@ -71,6 +71,7 @@ gimp
 git
 github-cli
 glow
+gnome-themes-extra
 go
 gobject-introspection
 godot
