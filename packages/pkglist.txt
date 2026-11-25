@@ -226,6 +226,7 @@ sudo
 swaync
 sysstat
 tcpdump
+tesseract-data-eng
 thefuck
 thunderbird
 tigervnc
