@@ -78,56 +78,70 @@ return {
         },
     },
 
-    -- neo-tree.lua
-    'nvim-neo-tree/neo-tree.nvim',
-    branch = 'v3.x',
-    dependencies = {
-        'nvim-lua/plenary.nvim',
-        'nvim-tree/nvim-web-devicons', -- not strictly required, but recommended
-        'MunifTanjim/nui.nvim',
-    },
-    cmd = 'Neotree',
-    keys = {
-        {
-            '<leader>e',
-            function()
-            require('neo-tree.command').execute { toggle = true, dir = vim.loop.cwd() }
-            end,
-            desc = 'Explorer NeoTree (Current Dir)',
+    {
+        "jiaoshijie/undotree",
+        dependencies = { "nvim-lua/plenary.nvim" },
+        keys = {
+            { "<leader>u", "<cmd>lua require('undotree').toggle()<CR>", desc = "[u]ndotree toggle" },
         },
-        {
-            '<leader>E',
-            function()
-            require('neo-tree.command').execute { toggle = true, dir = vim.fn.stdpath 'config' }
-            end,
-            desc = 'Explorer NeoTree (Config Dir)',
-        },
-    },
-    opts = {
-        close_if_last_window = true, -- Close Neo-tree if it is the last window left
-        popup_border_style = 'rounded',
-        filesystem = {
-            filtered_items = {
-                visible = true,
-                hide_dotfiles = false,
-                hide_gitignored = true,
+        config = function()
+        require("undotree").setup({
+            float_diff = true,
+            layout = "left_bottom",
+            position = "left",
+            ignore_filetype = { "undotree", "undotreeDiff", "qf", "TelescopePrompt", "spectre_panel", "tsplayground" },
+            window = { winblend = 30 },
+            keymaps = {
+                ["j"] = "move_next",
+                ["k"] = "move_prev",
+                ["gj"] = "move2parent",
+                ["J"] = "move_change_next",
+                ["K"] = "move_change_prev",
+                ["<cr>"] = "action_enter",
+                ["p"] = "enter_diffbuf",
+                ["q"] = "quit",
             },
-            follow_current_file = {
-                enabled = true, -- This will find and focus the file in the tree when you open a buffer.
-            },
-            hijack_netrw_behavior = 'open_current', -- Or 'disabled' if you prefer to keep netrw for directories.
-        },
-        window = {
-            mappings = {
-                ['<space>'] = 'none', -- Disable space for opening folders, allowing for custom mappings
-                ['l'] = 'open',
-                ['h'] = 'close_node',
-                ['S'] = 'open_split',
-                ['s'] = 'open_vsplit',
-            },
-        },
+        })
+        end,
     },
 
+    {
+        --nvim-tree
+        "nvim-tree/nvim-tree.lua",
+        version = "*",
+        lazy = false,
+        dependencies = {
+            "nvim-tree/nvim-web-devicons", -- Optional, for file icons
+        },
+        config = function()
+        -- Disable netrw, the default file explorer
+        vim.g.loaded_netrw = 1
+        vim.g.loaded_netrwPlugin = 1
+
+        -- Set termguicolors to true
+        vim.opt.termguicolors = true
+
+        -- Basic setup
+        require("nvim-tree").setup()
+
+        -- Recommended keymaps
+        local keymap = vim.keymap
+
+        -- Toggle file explorer
+        keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>", {
+            noremap = true,
+            silent = true,
+            desc = "Toggle file explorer",
+        })
+
+        -- Find the current file in the explorer
+        keymap.set("n", "<leader>f", ":NvimTreeFindFile<CR>", {
+            noremap = true,
+            silent = true,
+            desc = "Find current file in explorer",
+        })
+        end,
+    },
 
     { -- Oil.nvim: directory navigation as buffers
         'stevearc/oil.nvim',

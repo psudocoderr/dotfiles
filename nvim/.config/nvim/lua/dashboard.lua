@@ -1,5 +1,5 @@
 -- lua/dashboard.lua
-local snacks = require("plugins.tools")
+-- local snacks = require("plugins.tools")
 local M = {}
 
 M.config = {

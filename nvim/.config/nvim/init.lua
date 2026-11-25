@@ -68,6 +68,8 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
           lazy = '💤 ',
         },
       },
+--       require("tools.undotree"),
+--       require("tools.neotree"),
     })
 
     -- The line beneath this is called `modeline`. See `:help modeline`
