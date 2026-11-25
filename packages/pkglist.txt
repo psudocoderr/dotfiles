@@ -155,6 +155,7 @@ ntfsprogs
 nushell
 nvidia-open
 nvtop
+nwg-displays
 nwg-dock-hyprland
 nwg-look
 nyancat
