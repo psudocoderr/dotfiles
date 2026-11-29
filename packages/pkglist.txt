@@ -39,7 +39,6 @@ cliphist
 cmake
 cmatrix
 cmus
-codeblocks
 cowsay
 ddgr
 dictd
