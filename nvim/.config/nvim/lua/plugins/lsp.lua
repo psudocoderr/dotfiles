@@ -115,7 +115,6 @@ return {
                         capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
 
                         local servers = {
-                            clangd = {},
                             pyright = {},
                             jsonls = {},
                             yamlls = {},
@@ -139,7 +138,13 @@ return {
                             },
                         }
 
-                        require('mason').setup()
+                        -- clangd comes from the system (Arch: `clang`, NixOS: `clang-tools`), not Mason:
+                        -- Mason's build can't find NixOS headers and differs in version from /usr/bin/clangd.
+                        -- Uses nvim-lspconfig's lsp/clangd.lua defaults; cmd 'clangd' resolves on PATH.
+                        vim.lsp.config('clangd', { capabilities = capabilities })
+                        vim.lsp.enable('clangd')
+
+                        require('mason').setup { PATH = 'append' } -- system binaries win over Mason's
 
                         local ensure_installed = vim.tbl_keys(servers or {})
                         vim.list_extend(ensure_installed, {
