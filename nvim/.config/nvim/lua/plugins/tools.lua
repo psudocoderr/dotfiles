@@ -105,44 +105,6 @@ return {
         end,
     },
 
-    {
-        --nvim-tree
-        "nvim-tree/nvim-tree.lua",
-        version = "*",
-        lazy = false,
-        dependencies = {
-            "nvim-tree/nvim-web-devicons", -- Optional, for file icons
-        },
-        config = function()
-        -- Disable netrw, the default file explorer
-        vim.g.loaded_netrw = 1
-        vim.g.loaded_netrwPlugin = 1
-
-        -- Set termguicolors to true
-        vim.opt.termguicolors = true
-
-        -- Basic setup
-        require("nvim-tree").setup()
-
-        -- Recommended keymaps
-        local keymap = vim.keymap
-
-        -- Toggle file explorer
-        keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>", {
-            noremap = true,
-            silent = true,
-            desc = "Toggle file explorer",
-        })
-
-        -- Find the current file in the explorer
-        keymap.set("n", "<leader>f", ":NvimTreeFindFile<CR>", {
-            noremap = true,
-            silent = true,
-            desc = "Find current file in explorer",
-        })
-        end,
-    },
-
     { -- Oil.nvim: directory navigation as buffers
         'stevearc/oil.nvim',
         opts = {},
@@ -182,7 +144,7 @@ return {
 
             -- UI / Experience
             dashboard = { enabled = true }, -- Will be configured in config function
-            explorer = { enabled = true }, -- Snacks explorer (you still keep neo-tree)
+            explorer = { enabled = true }, -- file tree on <leader>e
             indent = { enabled = true }, -- replaces indent-blankline.nvim
             input = { enabled = true }, -- nicer vim.ui.input
             picker = { enabled = true }, -- universal picker (you still keep telescope)
@@ -213,8 +175,8 @@ return {
         -- Dashboard
         vim.keymap.set("n", "<leader>db", function() snacks.dashboard.open() end, { desc = "Open [D]ash[B]oard" })
 
-        -- Explorer (in addition to neo-tree)
-        vim.keymap.set("n", "<leader>xx", function() snacks.explorer.open() end, { desc = "Open Snacks E[x]plorer" })
+        -- Explorer (toggles; replaces netrw)
+        vim.keymap.set("n", "<leader>e", function() snacks.explorer() end, { desc = "Toggle file [E]xplorer" })
 
         -- Terminal
         vim.keymap.set("n", "<leader>tt", function() snacks.terminal.toggle() end, { desc = "Toggle [T]erminal" })
