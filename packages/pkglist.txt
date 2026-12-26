@@ -164,7 +164,6 @@ obs-studio
 obsidian
 octave
 okular
-openai-codex
 openbsd-netcat
 openresolv
 openvpn

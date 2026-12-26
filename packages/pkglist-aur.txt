@@ -4,7 +4,6 @@ arduino-ide-bin
 autojump
 cbonsai
 claude-desktop-bin
-codex-desktop
 downgrade
 espeak
 etcher-bin
